@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Polnisch">
+<meta name="theme-color" content="#12304a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Polnisch-Abenteuer</title>
+<style>
+:root{--navy:#12304a;--sand:#fbf1d8;--coral:#ff6b3d;--teal:#1fa6a0;--gold:#f2b632;--ink:#1d2a36;--edge:#e3d5b0;--red:#d64545}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--sand);color:var(--ink);font:17px/1.4 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.top{display:flex;gap:8px;padding:10px 14px;background:var(--navy);color:#fff}
+.chip{background:rgba(255,255,255,.16);border-radius:20px;padding:4px 12px;font-weight:700;font-size:15px}
+main{flex:1;overflow:auto;padding:14px}
+h2{margin:.2em 0}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 0 var(--edge)}
+.card.c{text-align:center}.hello{background:var(--navy);color:#fff;box-shadow:none}
+.ttl{margin-bottom:8px;font-size:18px}.ttl small{margin-left:6px;color:#8a8a7a;font-weight:600}
+.btn{display:block;width:100%;min-height:56px;margin-top:8px;border:0;border-radius:16px;background:var(--coral);color:#fff;font:700 18px ui-rounded,system-ui,sans-serif;box-shadow:0 4px 0 #c24a22}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c24a22}.btn.lock{background:#cfc6ad;box-shadow:none;color:#fff}
+.big{font-size:72px;line-height:1.1}.pl{font-size:34px;font-weight:800;color:var(--navy);margin:.1em 0}.de{font-size:22px;color:#4a5a68;margin-bottom:10px}
+.mini{min-height:48px;padding:0 16px;margin:4px;border:2px solid var(--edge);border-radius:14px;background:#fff;font:700 16px ui-rounded,system-ui,sans-serif;color:var(--ink)}.mini.lg{font-size:34px;min-width:84px;min-height:72px}
+.opt{display:block;width:100%;min-height:58px;margin:0 0 10px;border:2px solid var(--edge);border-radius:16px;background:#fff;font:700 19px ui-rounded,system-ui,sans-serif;color:var(--ink)}
+.opt.good,.inp.good{background:#d8f3e8;border-color:var(--teal)}.opt.bad{background:#fde1dc;border-color:var(--red);opacity:.6}.opt.sel{background:#dbe8f3;border-color:var(--navy)}
+.inp{width:100%;min-height:58px;padding:0 14px;border:2px solid var(--edge);border-radius:16px;font:700 22px ui-rounded,system-ui,sans-serif;text-align:center}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.qh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.bar{flex:1;height:14px;background:var(--edge);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:8px;transition:width .3s}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:18px}
+nav{display:flex;background:#fff;border-top:2px solid var(--edge)}nav button{flex:1;min-height:58px;border:0;background:none;font:600 12px ui-rounded,system-ui,sans-serif;color:#5b6b78}nav button span{display:block;font-size:24px}nav .on{color:var(--coral)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{text-align:center;margin:0}.stat b{display:block;font-size:30px;color:var(--navy)}.stat span{font-size:14px;color:#5b6b78}
+.sol{padding:6px 0;border-top:1px solid var(--edge);margin-top:6px}.badge{display:flex;gap:12px;align-items:center;opacity:.35}.badge.on{opacity:1}.badge .big{font-size:40px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"></div>
+<script>
+// ===== Inhalte: neue Wörter/Themen hier ergänzen =====
+const W={cz:['Cześć','Hallo','👋'],dd:['Dzień dobry','Guten Tag','☀️'],dw:['Dobry wieczór','Guten Abend','🌆'],dn:['Dobranoc','Gute Nacht','🌙'],dow:['Do widzenia','Auf Wiedersehen','🚶'],
+dz:['Dziękuję','Danke','🙏'],pr:['Proszę','Bitte','🎁'],pp:['Przepraszam','Entschuldigung','🙇'],tak:['Tak','Ja','✅'],nie:['Nie','Nein','❌']};
+const TOPICS=[{t:'Begrüßungen',e:'👋',L:[{id:'gr1',n:'Lektion 1',w:['cz','dd','dw','dn','dow']},{id:'gr2',n:'Lektion 2',w:['dz','pr','pp','tak','nie']}]},
+['Zahlen 1–20','🔢'],['Farben','🎨'],['Familie und Freunde','👨‍👩‍👧'],['Tiere','🐾'],['Essen und Trinken','🍞'],['Obst und Gemüse','🥕'],['Körper','🖐️'],['Schule','🎒'],
+['Spielsachen und Hobbys','⚽'],['Wochentage und Uhrzeiten','⏰'],['Alltagssätze','💬'],['Fragen und Antworten','❓'],['Kleine Gespräche','🗣️']].map(x=>Array.isArray(x)?{t:x[0],e:x[1],L:[]}:x);
+const BADGES=[['⚓','Erste Lektion','Schließe eine Lektion ab',()=>Object.keys(S.l).length>0],['💰','Schatzsucher','Sammle 100 XP',()=>S.xp>=100],
+['🔥','Dreier-Serie','Lerne 3 Tage in Folge',()=>streak()>=3],['🌟','Sternenfänger','3 Sterne in einem Test',()=>Object.values(S.l).some(x=>x.stars===3)],['🎯','Tagesziel','Erreiche dein Tagesziel',()=>dx()>=S.goal]];
+// ===== Hilfsfunktionen =====
+const $=id=>document.getElementById(id),K='plapp1',INT=[0,1,2,4,8,16];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const nm=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
+const today=()=>new Date().toLocaleDateString('sv');
+let S={},R={};
+try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S=Object.assign({xp:0,streak:0,last:'',dayXp:0,dayKey:'',goal:20,w:{},l:{}},S);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const dx=()=>S.dayKey===today()?S.dayXp:0;
+const streak=()=>{const d=S.last?Math.round((new Date(today())-new Date(S.last))/864e5):9;return d<=1?S.streak:0};
+function xp(n){const t=today();if(S.dayKey!==t){S.dayKey=t;S.dayXp=0}
+ if(S.last!==t){const d=S.last?Math.round((new Date(t)-new Date(S.last))/864e5):0;S.streak=d===1?S.streak+1:1;S.last=t}
+ S.xp+=n;S.dayXp+=n;save()}
+// Wiederholungssystem (Leitner): richtig = Stufe hoch, falsch = Stufe 1 und sofort wieder fällig
+function grade(id,ok){const s=S.w[id]||{box:0,due:0,miss:0};
+ if(ok){s.box=Math.min(5,s.box+1);s.due=Date.now()+INT[s.box]*864e5}else{s.box=1;s.miss++;s.due=Date.now()}
+ S.w[id]=s;save()}
+const dueIds=()=>Object.keys(S.w).filter(x=>W[x]&&S.w[x].due<=Date.now());
+// Audio
+function say(t,slow){try{const v=speechSynthesis.getVoices(),p=v.find(x=>x.lang.replace('_','-').toLowerCase().startsWith('pl'));
+ if(v.length&&!p)toast('Keine polnische Stimme gefunden (iPhone: Einstellungen > Bedienungshilfen > Gesprochene Inhalte > Stimmen)');
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';if(p)u.voice=p;u.rate=slow?.5:.85;speechSynthesis.speak(u)}catch(e){}}
+const sayId=(id,slow)=>say(W[id][0],slow);
+function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.className='show';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',2200)}
+// ===== Oberfläche =====
+const TABS=[['vHome','🗺️','Karte'],['vRev','🔁','Üben'],['vProg','📊','Fortschritt'],['vLoot','🏆','Schatz']];
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,Math.round(p*100))}%"></i></div>`;
+function page(inner,tab){$('app').innerHTML=`<div class="top"><span class="chip">🔥 ${streak()}</span><span class="chip">⚡ ${S.xp} XP</span><span class="chip">🎯 ${dx()}/${S.goal}</span></div><main>${inner}</main>`+
+ (tab?`<nav>${TABS.map(t=>`<button class="${t[0]===tab?'on':''}" onclick="${t[0]}()"><span>${t[1]}</span>${t[2]}</button>`).join('')}</nav>`:'');
+ document.querySelector('main').scrollTop=0}
+function vHome(){R={};let h=`<div class="card hello">⚓ <b>Ahoj, Kapitän!</b><br>Wähle eine Insel und starte deine Reise.</div>`;
+ TOPICS.forEach((t,i)=>{const p=TOPICS[i-1],open=i===0||(p.L.length>0&&p.L.every(l=>S.l[l.id]));
+  h+=`<div class="card"><div class="ttl">${t.e} <b>${t.t}</b>${t.L.length?'':'<small>kommt bald</small>'}${open?'':' 🔒'}</div>`;
+  t.L.forEach((l,j)=>{const o=open&&(j===0||S.l[t.L[j-1].id]),s=S.l[l.id];
+   h+=`<button class="btn ${o?'':'lock'}" ${o?'':'disabled'} onclick="start('${l.id}')">${l.n} ${s?'⭐'.repeat(s.stars):''}</button>`});
+  h+='</div>'});
+ page(h,'vHome')}
+function vRev(){const d=dueIds();page(`<div class="card c"><div class="big">🔁</div><h2>Wiederholen</h2><p>${d.length?d.length+' Wörter warten auf dich.':'Heute ist nichts fällig. Prima!'}</p></div>`+(d.length?`<button class="btn" onclick="startRev()">Los geht's</button>`:''),'vRev')}
+function vProg(){const ids=Object.keys(S.w),k=ids.filter(x=>S.w[x].box>=4).length,hard=ids.filter(x=>S.w[x].miss>0&&S.w[x].box<=2);
+ const st=(a,b)=>`<div class="card stat"><b>${a}</b><span>${b}</span></div>`;
+ page(`<h2>Mein Fortschritt</h2><div class="grid">${st(ids.length,'Wörter gelernt')}${st(k,'Wörter beherrscht')}${st(Object.keys(S.l).length,'Lektionen fertig')}${st(S.xp,'XP gesammelt')}${st(streak(),'Tage in Folge')}${st(dx()+'/'+S.goal,'Tagesziel')}</div>`+
+ (hard.length?`<div class="card"><b>Das übst du noch:</b><div>${hard.map(x=>`<button class="mini" onclick="sayId('${x}')">🔊 ${W[x][0]}</button>`).join('')}</div></div>`:''),'vProg')}
+function vLoot(){page(`<h2>Mein Schatz</h2>`+BADGES.map(b=>`<div class="card badge ${b[3]()?'on':''}"><div class="big">${b[0]}</div><div><b>${b[1]}</b><br>${b[2]}</div></div>`).join(''),'vLoot')}
+// ===== Lektionsablauf: Lernen > Üben (+Wiederholung) > Test =====
+function start(lid){const l=TOPICS.flatMap(t=>t.L).find(x=>x.id===lid);R={lid,ws:l.w,i:0};vLearn()}
+function vLearn(){const id=R.ws[R.i],w=W[id];
+ page(`<div class="qh">${bar(R.i/R.ws.length)}<button class="x" onclick="vHome()">✕</button></div><div class="card c"><div class="big">${w[2]}</div><div class="pl">${w[0]}</div><div class="de">${w[1]}</div><button class="mini" onclick="sayId('${id}')">🔊 Anhören</button><button class="mini" onclick="sayId('${id}',1)">🐢 Langsam</button></div><button class="btn" onclick="learnNext()">Weiter</button>`);
+ setTimeout(()=>sayId(id),300)}
+function learnNext(){R.i++;R.i<R.ws.length?vLearn():startEx()}
+const TY=['img','de','listen','type'];
+const mkq=(id,type)=>({id,type,opts:sh([id,...sh(Object.keys(W).filter(x=>x!==id)).slice(0,3)])});
+function startEx(){R.mode='ex';const q=[];
+ R.ws.forEach(id=>sh(TY).slice(0,2).forEach(t=>q.push(mkq(id,t))));
+ sh(dueIds().filter(x=>!R.ws.includes(x))).slice(0,3).forEach(id=>q.push(mkq(id,sh(['img','de','listen'])[0])));
+ R.q=sh(q);R.total=R.q.length;R.done=0;ask()}
+function startRev(){R={lid:null,ws:[],mode:'ex'};R.q=sh(dueIds()).slice(0,8).map(id=>mkq(id,sh(TY)[0]));R.total=R.q.length;R.done=0;ask()}
+function startTest(){R.mode='test';R.ans=[];R.q=sh(R.ws.map((id,i)=>mkq(id,['img','de','listen'][i%3])));R.total=R.q.length;R.done=0;ask()}
+function ask(){if(!R.q.length)return R.mode==='ex'?endEx():endTest();R.tries=0;R.dis=[];R.lock=0;vQ()}
+function vQ(){const q=R.q[0],w=W[q.id];let p='';
+ if(q.type==='img')p=`<div class="big">${w[2]}</div><p>Welches Wort passt?</p>`;
+ if(q.type==='de')p=`<div class="pl">${w[0]}</div><button class="mini" onclick="sayId('${q.id}')">🔊</button><p>Was heißt das auf Deutsch?</p>`;
+ if(q.type==='listen')p=`<button class="mini lg" onclick="sayId('${q.id}')">🔊</button><button class="mini" onclick="sayId('${q.id}',1)">🐢</button><p>Was hörst du?</p>`;
+ if(q.type==='type')p=`<div class="big">${w[2]}</div><p>Schreibe auf Polnisch:<br><b>${w[1]}</b></p>`;
+ const a=q.type==='type'?`<input id="inp" class="inp" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Polnisch" onkeydown="if(event.key==='Enter')chk()"><button class="btn" onclick="chk()">Prüfen</button>`
+  :q.opts.map((o,k)=>`<button class="opt" id="o${k}" onclick="pick(${k})" ${R.dis.includes(k)?'disabled':''}>${q.type==='img'?W[o][0]:W[o][1]}</button>`).join('');
+ page(`<div class="qh">${bar(R.done/R.total)}<button class="x" onclick="vHome()">✕</button></div><div class="card c">${p}</div>${a}`);
+ if(q.type==='listen')setTimeout(()=>sayId(q.id),300)}
+function pick(k){if(R.lock)return;const q=R.q[0],ok=q.opts[k]===q.id,b=$('o'+k);
+ if(R.mode==='test'){R.lock=1;b.classList.add('sel');setTimeout(()=>{R.ans.push({id:q.id,ok});grade(q.id,ok);R.q.shift();R.done++;ask()},450);return}
+ if(ok){R.lock=1;b.classList.add('good');setTimeout(()=>fin(true),650)}
+ else{R.tries++;b.classList.add('bad');b.disabled=true;R.dis.push(k);
+  if(R.tries>=2){R.lock=1;setTimeout(()=>fin(false),800)}else toast('Nicht ganz – versuch es noch einmal!')}}
+function chk(){if(R.lock)return;const q=R.q[0],i=$('inp'),v=nm(i.value||'');if(!v)return;
+ if(v===nm(W[q.id][0])){R.lock=1;i.classList.add('good');setTimeout(()=>fin(true),650)}
+ else{R.tries++;i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');
+  if(R.tries>=2){R.lock=1;setTimeout(()=>fin(false),800)}else toast('Nicht ganz – versuch es noch einmal!')}}
+// Fehlerlogik: Lösung wird nie gezeigt. Wer zweimal falsch liegt, bekommt die Frage später in anderer Form wieder.
+function fin(solved){const q=R.q.shift(),first=R.tries===0;
+ if(solved){grade(q.id,first);xp(first?10:5);R.done++}
+ else{grade(q.id,false);R.q.push(mkq(q.id,sh(TY.filter(t=>t!==q.type))[0]))}
+ ask()}
+function endEx(){if(!R.lid){xp(10);return page(`<div class="card c"><div class="big">🏴‍☠️</div><h2>Geschafft!</h2><p>Die Wörter sind wieder frisch.</p></div><button class="btn" onclick="vHome()">Zur Karte</button>`)}
+ page(`<div class="card c"><div class="big">⚓</div><h2>Gut gemacht!</h2><p>Jetzt kommt der Test. Du bekommst erst am Ende eine Rückmeldung.</p></div><button class="btn" onclick="startTest()">Zum Test</button>`)}
+function endTest(){const n=R.ans.length,c=R.ans.filter(a=>a.ok).length,p=c/n,st=p>=.9?3:p>=.7?2:p>=.5?1:0,bad=R.ans.filter(a=>!a.ok);
+ xp(5*c+(st?20:0));if(st){const o=S.l[R.lid]||{stars:0};S.l[R.lid]={stars:Math.max(o.stars,st)};save()}
+ page(`<div class="card c"><div class="big">${'⭐'.repeat(st)||'🌊'}</div><h2>${c} von ${n} richtig</h2><p>${st?'Die nächste Lektion wartet!':'Übe die Lektion noch einmal, du schaffst das!'}</p></div>`+
+ (bad.length?`<div class="card"><b>Die Lösungen:</b>${bad.map(a=>`<div class="sol">${W[a.id][2]} ${W[a.id][0]} = ${W[a.id][1]}</div>`).join('')}</div>`:'')+`<button class="btn" onclick="vHome()">Zur Karte</button>`)}
+try{speechSynthesis.getVoices()}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+vHome();
+</script></body></html>
